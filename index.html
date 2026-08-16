@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>育儿路引 · 循证育儿参考手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F6F0;
+    --card:#FFFFFF;
+    --ink:#2A2E29;
+    --ink-soft:#5B6058;
+    --ink-faint:#8B8F84;
+    --pine:#3F6656;
+    --pine-dark:#28453A;
+    --pine-tint:#E3EAE4;
+    --ochre:#B9772F;
+    --ochre-tint:#F6E9D6;
+    --blue:#4E6E8C;
+    --blue-tint:#E2E9EF;
+    --clay:#A6512F;
+    --clay-tint:#F2E1D6;
+    --indigo:#5B5A8C;
+    --indigo-tint:#E6E5F0;
+    --sage:#4F7A5E;
+    --sage-tint:#E1EBE3;
+    --plum:#7A4E6D;
+    --plum-tint:#F0E4EC;
+    --line:#DEDCCF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    line-height:1.7;
+  }
+  h1,h2,h3{
+    font-family:'Noto Serif SC', 'Songti SC', serif;
+    font-weight:700;
+    color:var(--pine-dark);
+    margin:0;
+  }
+  a{color:var(--pine-dark);}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:var(--pine);
+    color:#F5F6F0;
+    padding:52px 0 28px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::after{
+    content:"";
+    position:absolute;
+    right:-60px; top:-60px;
+    width:220px; height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.06);
+  }
+  header.hero .eyebrow{
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#CBE0D3;
+    margin-bottom:10px;
+  }
+  header.hero h1{
+    color:#FBFAF4;
+    font-size:34px;
+    line-height:1.3;
+  }
+  header.hero p.lead{
+    max-width:580px;
+    margin-top:14px;
+    color:#DCE9E1;
+    font-size:15px;
+  }
+  .disclaimer{
+    margin-top:22px;
+    padding:12px 16px;
+    background:rgba(255,255,255,0.09);
+    border-left:3px solid #E3C98A;
+    font-size:13px;
+    color:#EFEADA;
+    max-width:640px;
+  }
+
+  /* ---------- Sticky quick nav ---------- */
+  nav.quicknav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(245,246,240,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.quicknav .wrap{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding:10px 24px;
+    scrollbar-width:none;
+  }
+  nav.quicknav .wrap::-webkit-scrollbar{display:none;}
+  nav.quicknav a{
+    flex:0 0 auto;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--pine-dark);
+    text-decoration:none;
+    padding:6px 12px;
+    border-radius:20px;
+    background:var(--pine-tint);
+    white-space:nowrap;
+  }
+  nav.quicknav a:hover{background:var(--pine); color:#fff;}
+
+  section{padding:44px 0;}
+  section.philosophies{border-top:0.5px solid var(--line);}
+  section.booklist-sec{border-top:0.5px solid var(--line);}
+  section.footer-src{border-top:0.5px solid var(--line); padding-bottom:56px;}
+
+  .section-head{margin-bottom:22px;}
+  .section-head .kicker{
+    font-size:12px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:6px;
+  }
+  .section-head h2{font-size:22px;}
+  .section-head p{color:var(--ink-soft); font-size:14px; margin-top:8px;}
+
+  /* ---------- Growth trail nav ---------- */
+  .trail{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    margin:34px 0 20px;
+    padding:0 4px;
+  }
+  .trail::before{
+    content:"";
+    position:absolute;
+    top:15px; left:20px; right:20px;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+  }
+  .trail button{
+    position:relative;
+    background:none;
+    border:none;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding:0;
+    font-family:inherit;
+    flex:1;
+  }
+  .trail .dot{
+    width:32px; height:32px;
+    border-radius:50%;
+    background:var(--card);
+    border:2px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700;
+    color:var(--ink-faint);
+    transition:all .15s ease;
+  }
+  .trail button.active .dot{
+    background:var(--pine);
+    border-color:var(--pine);
+    color:#fff;
+  }
+  .trail button:hover .dot{border-color:var(--pine);}
+  .trail .stage-label{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-align:center;
+    max-width:74px;
+  }
+  .trail button.active .stage-label{color:var(--pine-dark); font-weight:700;}
+
+  /* ---------- Category filter chips ---------- */
+  .filter-bar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:24px;
+  }
+  .filter-bar button{
+    font-family:inherit;
+    font-size:12.5px;
+    font-weight:700;
+    padding:6px 13px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .filter-bar button.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+
+  /* ---------- Stage content ---------- */
+  .stage-panel{display:none;}
+  .stage-panel.active{display:block; animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+
+  .stage-title{
+    font-size:20px;
+    margin-bottom:4px;
+  }
+  .stage-sub{color:var(--ink-soft); font-size:13.5px; margin-bottom:22px;}
+
+  .card{
+    background:var(--card);
+    border:0.5px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:14px;
+    transition:opacity .15s ease;
+  }
+  .card.hidden-by-filter{display:none;}
+  .card .tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    padding:3px 10px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .card.feed{border-left:3px solid var(--ochre); border-radius:4px 12px 12px 4px;}
+  .card.feed .tag{background:var(--ochre-tint); color:var(--ochre);}
+  .card.comm{border-left:3px solid var(--blue); border-radius:4px 12px 12px 4px;}
+  .card.comm .tag{background:var(--blue-tint); color:var(--blue);}
+  .card.note{border-left:3px solid var(--clay); border-radius:4px 12px 12px 4px;}
+  .card.note .tag{background:var(--clay-tint); color:var(--clay);}
+  .card.sleep{border-left:3px solid var(--indigo); border-radius:4px 12px 12px 4px;}
+  .card.sleep .tag{background:var(--indigo-tint); color:var(--indigo);}
+  .card.mind{border-left:3px solid var(--sage); border-radius:4px 12px 12px 4px;}
+  .card.mind .tag{background:var(--sage-tint); color:var(--sage);}
+  .card.book{border-left:3px solid var(--plum); border-radius:4px 12px 12px 4px;}
+  .card.book .tag{background:var(--plum-tint); color:var(--plum);}
+
+  .card h4{
+    font-family:'Noto Sans SC', sans-serif;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink);
+    margin:14px 0 6px;
+  }
+  .card h4:first-of-type{margin-top:0;}
+
+  .card ul{margin:0; padding-left:18px;}
+  .card li{margin-bottom:9px; font-size:14.5px;}
+  .card li:last-child{margin-bottom:0;}
+  .card li b{color:var(--ink);}
+
+  .src-line{
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-top:14px;
+    padding-top:12px;
+    border-top:0.5px dashed var(--line);
+  }
+  .src-line a{color:var(--ink-faint); text-decoration:underline;}
+
+  .book-note{
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-top:14px;
+    padding-top:12px;
+    border-top:0.5px dashed var(--line);
+    font-style:italic;
+  }
+
+  /* ---------- Philosophy cards ---------- */
+  .phil-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:14px;
+  }
+  .phil-card{
+    background:var(--card);
+    border:0.5px solid var(--line);
+    border-radius:12px;
+    padding:18px 20px;
+  }
+  .phil-card h3{font-size:15.5px; margin-bottom:4px;}
+  .phil-card .origin{font-size:12px; color:var(--ink-faint); margin-bottom:10px;}
+  .phil-card p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+
+  .phil-note{
+    margin-top:18px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    background:var(--pine-tint);
+    border-radius:10px;
+    padding:14px 18px;
+  }
+
+  .phil-card details{
+    margin-top:12px;
+    border-top:0.5px dashed var(--line);
+    padding-top:10px;
+  }
+  .phil-card summary{
+    cursor:pointer;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--pine-dark);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:5px;
+  }
+  .phil-card summary::-webkit-details-marker{display:none;}
+  .phil-card summary::before{content:"▸"; font-size:11px; transition:transform .15s ease;}
+  .phil-card details[open] summary::before{transform:rotate(90deg);}
+  .phil-stage{margin-top:10px;}
+  .phil-stage .stage-tag{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    color:var(--pine-dark);
+    background:var(--pine-tint);
+    border-radius:12px;
+    padding:2px 9px;
+    margin-bottom:4px;
+  }
+  .phil-stage p{font-size:13px; color:var(--ink-soft); margin:4px 0 0;}
+  .phil-caution{
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--clay);
+    background:var(--clay-tint);
+    border-radius:8px;
+    padding:8px 12px;
+  }
+
+  /* ---------- Book list section ---------- */
+  .book-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px 20px;
+  }
+  .book-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:0.5px solid var(--line);
+    font-size:13.5px;
+  }
+  .book-item .bname{color:var(--ink); font-weight:700;}
+  .book-item .bauthor{color:var(--ink-faint); font-size:12.5px; display:block; font-weight:400;}
+  .book-item a.blink{font-size:12px; color:var(--plum); white-space:nowrap; text-decoration:none; border:1px solid var(--plum); border-radius:20px; padding:2px 9px;}
+  .book-item span.nolink{font-size:12px; color:var(--ink-faint);}
+
+  /* ---------- Sources footer ---------- */
+  .src-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px 24px;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .src-grid div{padding:5px 0; border-bottom:0.5px solid var(--line);}
+  .src-grid a{color:var(--pine-dark);}
+
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    header.hero{padding:40px 0 24px;}
+    header.hero h1{font-size:26px;}
+    .trail{flex-wrap:nowrap; overflow-x:auto; gap:2px;}
+    .trail .stage-label{max-width:56px; font-size:11px;}
+    .phil-grid{grid-template-columns:1fr;}
+    .book-grid{grid-template-columns:1fr;}
+    .src-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">新手父母 · 循证育儿参考</div>
+    <h1>育儿路引</h1>
+    <p class="lead">一份按孩子成长阶段整理的育儿参考手册：每个阶段该怎么喂、怎么陪、要注意什么。内容结合 WHO / CDC / AAP 等权威机构指南，也融入了国内外经典育儿书籍中的观点，并逐条标注来源。</p>
+    <div class="disclaimer">本手册整理自公开指南、发展心理学研究与代表性育儿书籍，仅作日常参考，不能替代儿科医生或心理咨询师的个体化建议。书籍观点代表作者本人的方法论或经验总结，并非都等同于医学共识，欢迎结合自己家庭情况取舍。</div>
+  </div>
+</header>
+
+<nav class="quicknav">
+  <div class="wrap">
+    <a href="#stages">📍 分阶段查看</a>
+    <a href="#philosophies">🌍 全球育儿理念</a>
+    <a href="#booklist">📚 参考书目</a>
+    <a href="#sources">🔗 信息来源</a>
+  </div>
+</nav>
+
+<section id="stages">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Stage by stage</div>
+      <h2>按阶段查看</h2>
+      <p>点击下方节点切换月龄/年龄段；再用下面的分类标签筛选，只看你现在最需要的内容。</p>
+    </div>
+
+    <nav class="trail" id="trail">
+      <button class="active" data-stage="0"><span class="dot">1</span><span class="stage-label">新生儿<br>0–3月</span></button>
+      <button data-stage="1"><span class="dot">2</span><span class="stage-label">4–6月</span></button>
+      <button data-stage="2"><span class="dot">3</span><span class="stage-label">6–12月</span></button>
+      <button data-stage="3"><span class="dot">4</span><span class="stage-label">幼儿期<br>1–3岁</span></button>
+      <button data-stage="4"><span class="dot">5</span><span class="stage-label">学龄前<br>3–6岁</span></button>
+    </nav>
+
+    <div class="filter-bar" id="filterbar">
+      <button class="active" data-filter="all">全部</button>
+      <button data-filter="feed">🍼 喂养</button>
+      <button data-filter="sleep">😴 睡眠/安全</button>
+      <button data-filter="comm">💬 沟通互动</button>
+      <button data-filter="mind">🌱 心理健康</button>
+      <button data-filter="book">📚 书籍视角</button>
+      <button data-filter="note">📌 家长须知</button>
+    </div>
+
+    <div id="panels">
+
+      <!-- Stage 0: 0-3 months -->
+      <div class="stage-panel active" data-panel="0">
+        <div class="stage-title">新生儿期（0–3个月）</div>
+        <div class="stage-sub">这个阶段的核心任务：喂饱、睡安全、建立安全感、彼此认识。</div>
+
+        <div class="card feed">
+          <span class="tag">喂养</span>
+          <h4>频率与判断标准</h4>
+          <ul>
+            <li>按需哺乳，新生儿通常每天需要哺乳 8–12 次，两次间隔不必强求固定，饿了就喂。</li>
+            <li>WHO / UNICEF 建议出生第一小时内开始哺乳，前 6 个月纯母乳喂养（不额外加水、不加果汁、不提前加辅食）。</li>
+            <li>判断"吃没吃饱"更客观的方式：出生一周后每天 6 片以上湿尿布、大便颜色由深绿转黄、按医生随访节奏体重稳步增长，而不是单靠"哭了就是没吃饱"来判断。</li>
+            <li>1–3 个月内会出现"猛涨期"（growth spurt），宝宝突然频繁想吃奶，通常持续 2–3 天，是正常现象，不代表奶水不够。</li>
+          </ul>
+          <h4>配方奶喂养</h4>
+          <ul>
+            <li>严格按包装说明的比例冲调，不要为了"让孩子多吃点"自行调浓，也不要为了省奶粉而冲淡，都可能影响健康。</li>
+            <li>奶瓶、奶嘴需彻底清洗消毒；冲调好但未喝完的奶不建议隔顿再用。</li>
+          </ul>
+        </div>
+
+        <div class="card sleep">
+          <span class="tag">睡眠与安全</span>
+          <h4>安全睡眠 ABC 原则（AAP）</h4>
+          <ul>
+            <li><b>A - Alone 独自睡</b>：睡眠空间里只放宝宝一人，不放毛绒玩具、枕头、毯子、床围等软物。</li>
+            <li><b>B - Back 仰卧</b>：1 岁以内每次小睡和夜间睡眠都应仰卧，这是目前降低婴儿猝死综合征（SIDS）风险最有效的单一措施。</li>
+            <li><b>C - Crib 独立床具</b>：使用符合安全标准、床垫结实平整的婴儿床/摇篮，与父母同房不同床。</li>
+          </ul>
+          <h4>其他要点</h4>
+          <ul>
+            <li>包裹（swaddle）若使用，务必仰卧放置；一旦宝宝出现翻身尝试（常见于 3–4 个月，也可能更早），要立即停止包裹，以免翻身后窒息。</li>
+            <li>宝宝在安全座椅、婴儿车、摇椅上睡着后，应尽快转移到平整的床面，不建议长期在这些装置里睡觉。</li>
+            <li>清醒且有人看护时多做"俯卧时间"（tummy time）：出院后即可开始，每天 2–3 次、每次 3–5 分钟，逐步增加，到 7 周龄左右累计达到 15–30 分钟，有助锻炼颈部和背部力量，减少偏头。</li>
+            <li>室温保持在 20–22℃ 左右，用睡袋代替盖毯更安全，避免过热和口鼻被遮挡。</li>
+          </ul>
+        </div>
+
+        <div class="card comm">
+          <span class="tag">沟通互动</span>
+          <ul>
+            <li>多做肌肤接触（袋鼠式护理），有助于稳定新生儿体温、心率，也促进亲子依恋。</li>
+            <li>婴儿出生就能辨认父母的声音和气味，多说话、多对视、多回应哭声，是建立"安全依恋"的基础（Bowlby & Ainsworth 依恋理论）。</li>
+            <li>模仿宝宝的表情和声音，是最早的"对话"练习，宝宝会逐渐学会轮流互动。</li>
+            <li>大约 6–8 周左右会出现第一个"社交性微笑"（区别于睡梦中的反射性微笑），是亲子互动的重要里程碑，可以多给予回应和鼓励。</li>
+          </ul>
+        </div>
+
+        <div class="card mind">
+          <span class="tag">父母心理健康</span>
+          <ul>
+            <li><b>产后情绪低落（baby blues）</b>：约七至八成新妈妈会经历，通常在产后 2–3 天出现，表现为爱哭、情绪波动、焦虑，一般 2 周内自行缓解，不需特殊治疗。</li>
+            <li><b>产后抑郁（postpartum depression）</b>：如果情绪低落持续超过 2 周，或伴随持续的悲伤、内疚、睡不着/吃不下、对孩子提不起兴趣，需要主动告诉医生，不要独自硬扛——产后抑郁影响约 10%–20% 的新妈妈，是常见但可以治疗的疾病，不是"矫情"或"不够爱孩子"。</li>
+            <li>医生常用爱丁堡产后抑郁量表（EPDS）等标准化工具筛查，如果自己填写后总分偏高，可以主动跟医生提出评估需求。</li>
+            <li>极少数情况下（约千分之一）会出现产后精神病（如幻觉、严重脱离现实），属于紧急情况，需立刻就医。</li>
+            <li>伴侣、家人尽早共同分担换尿布、哄睡等日常照护，是预防和缓解产后情绪问题最实际的支持之一。</li>
+          </ul>
+        </div>
+
+        <div class="card book">
+          <span class="tag">书籍视角</span>
+          <ul>
+            <li><b>《婴幼儿及其照顾者》</b>（Janet Gonzalez-Mena，尊重式教养代表作）：<b>具体做法</b>——换尿布、喂奶前先用语言告诉宝宝接下来要发生什么，比如"我要把你的裤子脱下来了，可能会有点凉"，把日常照护变成和宝宝一对一交流的机会，而不是默默完成的任务。</li>
+            <li><b>《实用程序育儿法》</b>（特蕾西·霍格）：<b>E.A.S.Y. 节奏</b>——宝宝醒来先喂奶（Eat）、再进行一小段清醒活动（Activity）、然后哄睡（Sleep）、最后是你自己的休息时间（Your time），按这个顺序循环，能减少"吃着吃着睡着、没吃饱又哭"的混乱。<b>"嘘拍法"</b>：一手轻拍宝宝背部或屁股，同时持续发出"嘘"声盖过哭声，帮助宝宝从大哭过渡到平静；作者也提醒方法要结合自己孩子的气质灵活调整，不必机械套用。</li>
+            <li><b>安全感圈 Circle of Security</b>（Hoffman、Cooper、Powell 等临床心理学家提出的依恋干预框架）：<b>核心比喻</b>——把父母想象成一个"圈"，孩子从圈内出发去探索世界时，父母是"安全基地"（负责鼓励、陪伴）；孩子累了、怕了想回到圈内时，父母是"安全港湾"（负责欢迎、安抚）。<b>具体练习</b>：每天留意孩子此刻是"想要探索"还是"想要靠近"，问自己"他现在需要我在圈的哪个位置"，而不是用同一种方式回应所有需求。</li>
+            <li><b>《父母的觉醒》</b>（沙法丽·萨巴瑞）：<b>具体练习</b>——孩子哭闹让你烦躁时，先问自己"我现在的反应，是在回应孩子的真实需求，还是在发泄我自己的疲惫？"，这个几秒钟的自我提问是书中反复强调的"觉察"练习，比追求"标准做法"更重要。</li>
+            <li><b>《真希望我父母读过这本书》</b>（菲利帕·佩里）：<b>具体练习</b>——回想自己小时候印象最深的一次冲突场景，想想当时希望父母怎么做，能帮你更早识别自己"下意识"的育儿反应到底从哪里来。</li>
+            <li><b>《养育的选择》</b>（陈忻，发展心理学博士）：辟除"3岁前没做好，孩子一辈子就毁了"这类过度简化的说法——依恋关系是持续发展、可以通过后续互动不断修复和加深的，不必因某次没能及时安抚哭闹而过度自责。</li>
+          </ul>
+          <div class="book-note">书籍来源见页面底部"参考书目"</div>
+        </div>
+
+        <div class="card note">
+          <span class="tag">家长须知</span>
+          <ul>
+            <li>避免摇晃婴儿，无论多疲惫或宝宝哭闹多久（摇晃婴儿综合征可致严重脑损伤，是完全可以预防的伤害）。</li>
+            <li>关注新生儿黄疸消退情况、体重增长曲线，按时完成新生儿疾病筛查和产后随访。</li>
+            <li>宝宝持续哭闹无法安抚时，可以尝试包裹、白噪音、侧抱摇晃等安抚方式；如果自己情绪也快崩溃，把宝宝放在安全的婴儿床里，离开房间几分钟平复心情，好过在情绪失控下摇晃或用力抱孩子。</li>
+            <li>按当地免疫规划时间表完成疫苗接种，如有发烧、精神差等异常表现，及时联系儿科医生。</li>
+          </ul>
+          <div class="src-line">来源：<a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank">WHO 婴幼儿喂养情况说明</a>；<a href="https://www.aap.org/en/patient-care/safe-sleep/" target="_blank">AAP 安全睡眠指南</a>；<a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank">CDC 发育里程碑清单</a>；Bowlby（1969）《依恋与丧失》、Ainsworth 陌生情境实验；爱丁堡产后抑郁量表（EPDS）相关文献</div>
+        </div>
+      </div>
+
+      <!-- Stage 1: 4-6 months -->
+      <div class="stage-panel" data-panel="1">
+        <div class="stage-title">4–6个月</div>
+        <div class="stage-sub">开始为添加辅食做准备，宝宝的"回应"越来越明显，睡眠也可能出现波动。</div>
+
+        <div class="card feed">
+          <span class="tag">喂养</span>
+          <h4>辅食准备信号</h4>
+          <ul>
+            <li>继续纯母乳或配方奶喂养至满 6 个月，这是 WHO 明确推荐的时长，辅食不是用来"替代"奶，而是"补充"。</li>
+            <li>是否准备好添加辅食，看发育信号而非固定日期：能在支撑下稳定坐直、看到食物会表现出兴趣（比如身体前倾、张嘴）、伸舌反射（把送到嘴里的东西顶出来）基本消失。</li>
+            <li>过早（4个月前）添加辅食可能增加呛咳和消化负担；明显超过 6 个月还未添加，则可能造成铁、锌等营养素摄入不足。具体时机建议结合宝宝发育情况与儿科医生确认。</li>
+          </ul>
+          <h4>过敏原的早期引入</h4>
+          <ul>
+            <li>与过去"晚点加、避免过敏原"的旧观念不同，目前 AAP 基于 LEAP 等研究的指南建议：花生等常见致敏食物（做成安全的泥状/稀释形态，不能是整颗花生，避免呛咳）可以在 4–6 个月、宝宝已能耐受其他辅食后逐步引入，早引入反而有助于降低过敏风险。</li>
+            <li>如果宝宝有严重湿疹或已确诊鸡蛋过敏（过敏高风险人群），建议在医生指导下、必要时先做过敏检测，再引入花生类食物；风险不高的宝宝可按家庭习惯自然引入。</li>
+            <li>新食物一次引入一种，观察 2–3 天有无皮疹、呕吐、腹泻等反应，再引入下一种。</li>
+          </ul>
+        </div>
+
+        <div class="card sleep">
+          <span class="tag">睡眠变化</span>
+          <ul>
+            <li>不少宝宝在 4 月龄前后会出现"睡眠倒退"：夜醒变多、小睡变短，这和大脑发育、睡眠周期变化有关，通常是暂时的。</li>
+            <li>继续遵循仰卧、独自睡在安全婴儿床、不放软物的安全睡眠原则，这些在宝宝满 1 岁前始终适用。</li>
+            <li>可以开始建立简单的睡前程序（洗澡、抚触、关灯讲话轻一点），帮助宝宝建立"要睡觉了"的信号感，但不必强求整晚不醒。</li>
+          </ul>
+        </div>
+
+        <div class="card comm">
+          <span class="tag">沟通互动</span>
+          <ul>
+            <li>回应宝宝的咿呀学语，像真正对话一样"接话"、留出等待的空隙，这种轮流互动是语言发展的重要基础。</li>
+            <li>多用简单、拉长语调的"儿向语言"（motherese/parentese）说话，研究显示这种夸张的语调有助于宝宝更早分辨语音。</li>
+            <li>这个阶段宝宝通常会出现大笑出声、能转头寻找声源、看到熟悉的人会明显表现出兴奋，这些都是积极互动的好时机。</li>
+            <li>每天固定时间读图画书、唱儿歌，即便宝宝还不懂内容，也在积累语言输入和亲子仪式感。</li>
+          </ul>
+        </div>
+
+        <div class="card book">
+          <span class="tag">书籍视角</span>
+          <ul>
+            <li><b>《婴儿的语言》</b>：<b>具体做法</b>——宝宝发出"啊""哦"等声音时，先停顿 1–2 秒等他"说完"，再模仿他的发音回应，制造"你一句我一句"的轮流节奏；这种回应比单方面对宝宝说话、或过早用识字卡片"教"语言更能促进语言脑区的发展。</li>
+            <li><b>《园丁与木匠》</b>（艾莉森·高普尼克）：<b>具体做法</b>——准备几件不同材质的安全物品（布书、摇铃、硅胶咬胶），放在宝宝够得到的地方，让他自己抓、啃、探索。作者提醒这个阶段孩子的"产出"还很少，不要用"雕刻/塑造"的心态刻意设计教学活动，自由探索更符合婴儿学习的天性。</li>
+            <li><b>《养育的选择》</b>（陈忻，发展心理学博士）：书中专门辨析了"竖抱伤脊柱""把尿影响髋关节"之类的流传说法哪些有依据、哪些是误传——遇到不确定的育儿传言，可以先查查书里有没有相关讨论，再决定要不要采纳。</li>
+            <li><b>《丁香妈妈科学养育》</b>：常提醒辟除一些常见的辅食误区，比如没必要额外加盐糖调味、果汁不能替代喝水，强调"够用就好"而不是"越精细越好"。</li>
+            <li><b>《美国儿科学会育儿百科》</b>（AAP）：作为家庭常备工具书，按月龄系统整理了喂养、睡眠、发育指标，遇到具体问题（比如"吐奶要不要紧"）可以直接翻查对应章节，比零散搜索更系统可靠。</li>
+          </ul>
+          <div class="book-note">书籍来源见页面底部"参考书目"</div>
+        </div>
+
+        <div class="card note">
+          <span class="tag">家长须知</span>
+          <ul>
+            <li>翻身等大运动发育开始出现，任何时候都不要把宝宝独自留在床边、沙发或换尿布台上，哪怕只是"一下下"。</li>
+            <li>如果发现宝宝对声音、人脸缺乏反应，或完全没有咿呀学语的迹象，建议尽早和医生沟通评估，早发现早干预效果更好。</li>
+            <li>按国家/地区免疫规划完成相应月龄的疫苗接种，接种后注意观察体温和精神状态。</li>
+          </ul>
+          <div class="src-line">来源：<a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank">WHO 婴幼儿喂养指南</a>；<a href="https://www.healthychildren.org/English/news/Pages/Early-Introduction-of-Peanut-based-Foods-to-Prevent-Allergies.aspx" target="_blank">AAP 早期过敏原引入建议</a>（基于 LEAP 研究）；<a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank">CDC 4/6月龄发育里程碑清单</a>；AAP 安全睡眠指南、语言发展建议</div>
+        </div>
+      </div>
+
+      <!-- Stage 2: 6-12 months -->
+      <div class="stage-panel" data-panel="2">
+        <div class="stage-title">6–12个月</div>
+        <div class="stage-sub">辅食全面展开，宝宝的"自我"和"分离焦虑"开始出现。</div>
+
+        <div class="card feed">
+          <span class="tag">喂养</span>
+          <ul>
+            <li>6 个月起引入含铁米粉、菜泥果泥等辅食，同时继续母乳/配方奶喂养至满 1 岁。</li>
+            <li>逐步从泥糊状过渡到手指食物，喂养方式上"勺喂"和"婴儿主导离乳（BLW）"是两种常见理念，各有支持者，可结合家庭情况选择或结合使用。</li>
+            <li>1 岁以内避免蜂蜜（肉毒杆菌风险）；避免整颗坚果、整粒葡萄、大块硬食等窒息风险食物。</li>
+          </ul>
+        </div>
+
+        <div class="card comm">
+          <span class="tag">沟通互动</span>
+          <ul>
+            <li>宝宝开始用手势沟通，比如指物、挥手告别，可以主动教并回应这些手势。</li>
+            <li>练习"共同关注"：顺着宝宝的目光看向他关注的东西，并用语言描述，这对语言和社交发展都很关键。</li>
+            <li>简单词汇（"不"、"拜拜"）开始被理解，说话时放慢、重复关键词有帮助。</li>
+          </ul>
+        </div>
+
+        <div class="card book">
+          <span class="tag">书籍视角</span>
+          <ul>
+            <li><b>《捕捉儿童敏感期》</b>（孙瑞雪）：这个阶段常出现"手的敏感期"——宝宝反复抓、扔、撕东西，作者认为这是通过双手认识世界的正常表现。<b>具体做法</b>：准备几样安全、可以扔、可以撕的物品（厚纸板、旧杂志、软布），满足这种探索需求，而不是一味阻止；同时留意这类观察性理念更多来自案例总结，研究支撑相对有限，可作为理解孩子行为的一种视角参考。</li>
+            <li><b>《蒙台梭利家庭方案》</b>（尹亚楠、吴永和，国际蒙台梭利协会 AMI 认证教师）：<b>具体做法</b>——在家中划出一个孩子能自由爬到、够得到的低矮"活动区"，只摆放 2–3 件当前感兴趣的物品并定期轮换，避免选择过载，比堆满整屋玩具更有助专注力发展。</li>
+            <li><b>《儿童品格的由来》</b>（David R. Shaffer，发展心理学教材）：12–18 月龄的宝宝还只是把同伴当"新奇的玩具"来观察和好奇，真正带互动性质的社交要到 2 岁前后才逐渐成型，遇到宝宝"不会分享/不理睬同伴"不必过度焦虑，这在发展阶段上还为时过早。</li>
+            <li><b>《婴幼儿及其照顾者》</b>：喂手指食物、让孩子自己抓取本身也是一种"尊重孩子能力"的练习，可以放手让孩子弄脏、慢慢来，不必急于代劳。</li>
+          </ul>
+          <div class="book-note">书籍来源见页面底部"参考书目"</div>
+        </div>
+
+        <div class="card note">
+          <span class="tag">家长须知</span>
+          <ul>
+            <li>分离焦虑在这个阶段很常见，属于正常发育现象，短暂离开时简单告别、按时返回有助于建立信任。</li>
+            <li>爬行、扶站等运动能力快速发展，居家安全需升级：柜角防撞、插座保护、药品与小物品收好。</li>
+            <li>如果发现宝宝在互动、发声或运动上明显落后于同龄人，不必焦虑但建议尽早和医生沟通。</li>
+          </ul>
+          <div class="src-line">来源：<a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank">CDC 9月龄/1岁发育里程碑清单</a>；<a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank">WHO/AAP 辅食添加与窒息预防指南</a></div>
+        </div>
+      </div>
+
+      <!-- Stage 3: 1-3 years -->
+      <div class="stage-panel" data-panel="3">
+        <div class="stage-title">幼儿期（1–3岁）</div>
+        <div class="stage-sub">语言爆发、自我意识增强，也是很多家长感到"难带"的阶段。</div>
+
+        <div class="card feed">
+          <span class="tag">喂养</span>
+          <ul>
+            <li>逐渐过渡到和家人一起吃"家庭餐"，建立规律的三餐加两次加餐。</li>
+            <li>采用"反应式喂养"：由孩子决定吃多少，家长负责提供什么、什么时候提供，避免追喂、强迫进食。</li>
+            <li>限制果汁和含糖饮料摄入，优先选择白水和奶类。</li>
+          </ul>
+        </div>
+
+        <div class="card comm">
+          <span class="tag">沟通互动</span>
+          <ul>
+            <li>词汇量快速增长，用简单选择句（"要红杯子还是蓝杯子"）既方便沟通，也在练习自主决定。</li>
+            <li>帮孩子给情绪命名（"你现在很生气，因为玩具被拿走了"），是情绪调节能力发展的重要一步。</li>
+            <li>孩子说"不"、闹脾气是自我意识发展的正常表现，而不是"故意作对"。</li>
+          </ul>
+        </div>
+
+        <div class="card book">
+          <span class="tag">书籍视角</span>
+          <h4>处理情绪崩溃 · 全脑教养法 / 去情绪化管教（丹尼尔·西格尔）</h4>
+          <ul>
+            <li><b>"命名情绪，驯服情绪"</b>（name it to tame it）：孩子大哭大闹时，先用一句话描述他的感受（"你现在特别生气，因为积木倒了"）。作者从脑科学角度解释：把情绪转化成语言，能帮助掌管理性的"上层大脑"重新接管失控的情绪脑，比直接说教更快让孩子平静。</li>
+            <li><b>"先连接、再纠正"</b>（connect and redirect）：等孩子情绪平复后，再讨论行为规则和后果——同一时刻既要孩子"冷静"又要他"听道理"，往往两件事都做不好。</li>
+          </ul>
+          <h4>联结与边界 · 《看见孩子》（贝姬·肯尼迪）</h4>
+          <ul>
+            <li><b>"情绪的长椅"</b>：孩子情绪失控时，先蹲下来陪着他，只说"我在这里陪着你"，不评判、不急于讲道理，等情绪平息后再谈行为对错。</li>
+            <li>"善意养育"原则：先假设孩子的哭闹背后有合理需求，把"孩子"和"问题行为"分开看待；同时坚持清晰的行为边界，接纳孩子在边界内产生的情绪。</li>
+          </ul>
+          <h4>沟通话术 · 《如何说孩子才会听，怎么听孩子才肯说》（法伯 & 玛兹丽施）</h4>
+          <ul>
+            <li>孩子表达不满时，先用"听起来你很失望/很生气"这类描述感受的句子回应，而不是急着问"为什么"或说"这有什么好哭的"——感受被接纳后，孩子才更容易配合下一步。</li>
+            <li>用"描述你看到的问题"代替指责：把"你怎么又乱扔玩具"换成"我看到玩具撒了一地"，减少孩子的防御心理，更容易引导他一起解决。</li>
+          </ul>
+          <h4>表达需求 · 《PET父母效能训练》（托马斯·戈登）</h4>
+          <ul>
+            <li><b>"我-信息"公式</b>：行为（客观描述）+对我的具体影响+我的感受。例如"积木撒在过道上，我担心有人被绊倒，有点担心"，比"你怎么这么不小心"更容易被孩子听进去。</li>
+            <li>先分清这是"孩子的问题"还是"父母的问题"，再决定用积极倾听还是"我-信息"来回应。</li>
+          </ul>
+          <h4>理解"不良行为" · 《孩子：挑战》（鲁道夫·德雷克斯）与《正面管教》（简·尼尔森）</h4>
+          <ul>
+            <li>孩子的"不良行为"背后往往是四类目的之一：寻求关注、争夺权力、报复、自暴自弃。可以观察自己被激起的感受（烦躁/愤怒/受伤/无力）来大致判断属于哪一类，再针对性调整回应，而不是一律训斥。</li>
+            <li><b>启发式提问</b>：孩子犯错后，用"发生了什么？""你觉得可以怎么解决？"代替说教，让孩子自己参与想办法。</li>
+            <li><b>"暂停角"</b>不是惩罚性的"面壁"，而是布置一个孩子可以自己选择去平静情绪的角落（放上抱枕、绘本），教孩子在情绪上来时主动使用它，而不是大人强制送他过去。</li>
+          </ul>
+          <h4>其他</h4>
+          <ul>
+            <li><b>《无条件养育》</b>（艾尔菲·科恩）：慎用"你真乖/表现好才有奖励"这类基于表现的评价和奖惩，描述性的反馈（"你把玩具收好了"）比评价性的表扬更有帮助。</li>
+            <li><b>《游戏力》</b>（劳伦斯·科恩）：孩子不肯穿鞋、不肯出门时，试试用游戏化的方式代替催促，比如假装鞋子"跑不动了要休息"，夸张的角色扮演往往比讲道理更快化解僵局。</li>
+            <li><b>《蒙台梭利教育精华：让孩子自信又独立》</b>：鼓励让孩子做力所能及的事（自己穿鞋、自己舀饭），秩序感和重复练习是这个年龄的"敏感期"特征，多给孩子一点耐心和时间，而不是替他做完。</li>
+            <li><b>《你的两岁孩子》《你的三岁孩子》</b>（格塞尔研究所）：按年龄详细列出同龄孩子的典型行为特点（比如"两岁孩子普遍难以分享"），孩子的某个行为让你担心时，可以先查一下这是不是这个年龄的普遍现象。</li>
+          </ul>
+          <div class="book-note">书籍来源见页面底部"参考书目"</div>
+        </div>
+
+        <div class="card note">
+          <span class="tag">家长须知</span>
+          <ul>
+            <li>如厕训练没有统一的"最佳月龄"，更看重孩子表现出的准备信号（能自己走到卫生间、对如厕表现兴趣等）。</li>
+            <li>规则和界限要一致、温和地坚持，不同流派在具体方法上有差异（见下方"全球育儿理念"），核心都是"稳定的边界+情感上的接纳"。</li>
+            <li>WHO 建议 2 岁以下儿童尽量不接触屏幕，2–4 岁每天屏幕时间不超过 1 小时。</li>
+          </ul>
+          <div class="src-line">来源：<a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank">CDC 18月/2岁/3岁发育里程碑清单</a>；WHO 婴幼儿身体活动与屏幕时间指南；AAP 如厕训练建议</div>
+        </div>
+      </div>
+
+      <!-- Stage 4: 3-6 years -->
+      <div class="stage-panel" data-panel="4">
+        <div class="stage-title">学龄前（3–6岁）</div>
+        <div class="stage-sub">为入学做准备，同伴关系开始变得重要。</div>
+
+        <div class="card feed">
+          <span class="tag">喂养</span>
+          <ul>
+            <li>让孩子适度参与买菜、备餐，有助于培养健康的饮食兴趣和自主感。</li>
+            <li>持续限制高糖、高盐加工食品，家庭整体饮食习惯比"单独管孩子"更有效。</li>
+            <li>保证充足睡眠（3–5岁约 10–13 小时/天），睡眠不足会影响情绪和专注力。</li>
+          </ul>
+        </div>
+
+        <div class="card comm">
+          <span class="tag">沟通互动</span>
+          <ul>
+            <li>用开放式提问（"今天在幼儿园发生了什么有趣的事？"）代替是非题，锻炼表达和思维能力。</li>
+            <li>"情绪教练"式沟通：先接纳情绪，再一起想办法解决问题，而不是急于讲道理或压制情绪。</li>
+            <li>亲子共读、角色扮演游戏是这个阶段促进语言和社交能力发展的有效方式。</li>
+          </ul>
+        </div>
+
+        <div class="card book">
+          <span class="tag">书籍视角</span>
+          <h4>日常惯例与自主性 ·《3~6岁孩子的正面管教》（简·尼尔森系列）</h4>
+          <ul>
+            <li><b>具体做法</b>：和孩子一起制作家庭"日常惯例表"（用图片代替文字，画出刷牙、穿衣、收拾玩具的顺序），让孩子照着表自己完成，而不是每次都靠父母催促提醒，能明显减少早晚高峰的权力斗争。</li>
+          </ul>
+          <h4>情绪崩溃时 ·《全脑教养法》（丹尼尔·西格尔）</h4>
+          <ul>
+            <li><b>具体做法</b>：孩子因为"输了游戏"或"被拒绝"而崩溃时，先处理情绪（蹲下来、拥抱、倾听），等孩子平静、"上层大脑"重新在线后，再讨论下次可以怎么应对——情绪激动当下讲道理，效果往往很有限。</li>
+          </ul>
+          <h4>日常沟通 ·《如何说孩子才会听，怎么听孩子才肯说》</h4>
+          <ul>
+            <li><b>具体做法</b>：把"快去写作业/收拾书包"换成启发式提问"你觉得书包里还缺什么？"，让孩子自己意识到问题、自己想办法，比直接下命令更能培养责任感，也减少对抗。</li>
+          </ul>
+          <h4>解决分歧 ·《PET父母效能训练》</h4>
+          <ul>
+            <li><b>"没有输家"的第三法</b>，具体步骤：① 说出各自的需求（"我想让你少看电视""我还想再看一集"）；② 一起列出可能的方案；③ 共同挑选一个双方都能接受的方案，而不是父母单方面裁定或孩子无理取闹。</li>
+          </ul>
+          <h4>发展参照 ·《你的四岁孩子》《你的五岁孩子》（格塞尔研究所）</h4>
+          <ul>
+            <li>4 岁前后孩子常出现"吹牛、夸大其词"的阶段性表现，5 岁左右趋于稳重、规则感增强——遇到孩子这些表现让你担心，可以先对照这类年龄特征参考书，判断是不是阶段性的正常现象。</li>
+          </ul>
+          <h4>其他</h4>
+          <ul>
+            <li><b>《超实用儿童心理学》</b>：从儿童心理发展角度解释这个年龄段常见的"说谎"、"夸大其词"，往往和想象力发展、还分不清现实与假想有关，而不一定是"品德问题"。</li>
+            <li><b>《游戏力》</b>：入学前的分离焦虑、竞争心态，同样可以用游戏化的方式处理，比如通过角色互换游戏让孩子练习"告别"和"等待"。</li>
+            <li><b>《儿童品格的由来》</b>：这个阶段孩子进入"同伴取向"更明显的阶段，愿意花更多精力吸引同伴认同，游戏也更复杂，这是同伴社交能力发展的正常轨迹，不必过度干预孩子间的小摩擦。</li>
+          </ul>
+          <div class="book-note">书籍来源见页面底部"参考书目"</div>
+        </div>
+
+        <div class="card note">
+          <span class="tag">家长须知</span>
+          <ul>
+            <li>入学准备不只是知识准备，自理能力（穿衣、如厕、整理物品）和社交技能同样重要。</li>
+            <li>同伴关系开始变得重要，孩子的社交冲突是学习协商和共情的机会，不必每次都介入。</li>
+            <li>照顾好自己：育儿倦怠是真实存在的现象，家长的情绪状态会直接影响亲子互动质量，寻求支持不是软弱。</li>
+          </ul>
+          <div class="src-line">来源：<a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank">CDC 4岁/5岁发育里程碑清单</a>；AAP 学龄前儿童保健指南</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="philosophies" id="philosophies">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Around the world</div>
+      <h2>全球育儿理念</h2>
+      <p>不同文化和研究传统孕育出不同的育儿理念，没有哪一种是"唯一正确答案"。了解它们的来源和核心主张，可以帮你找到适合自己家庭的方式，或者有意识地组合使用。</p>
+    </div>
+
+    <div class="phil-grid">
+      <div class="phil-card">
+        <h3>依恋育儿 Attachment Parenting</h3>
+        <div class="origin">源自 Bowlby / Ainsworth 依恋理论（英国，1950–60年代），后由美国儿科医生 William Sears 发展为具体实践方法</div>
+        <p>强调及时回应婴儿需求、肌肤接触、按需哺乳，认为早期建立的"安全依恋"会影响孩子一生的情绪调节和人际关系能力。</p>
+        <details>
+          <summary>查看各阶段实践要点</summary>
+          <div class="phil-stage"><span class="stage-tag">0–6月</span><p>提倡产房内"黄金一小时"肌肤接触；按需哺乳、不按时刻表；用背巾（babywearing）把宝宝带在身边参与日常活动，而不是长时间独自躺在婴儿床里。</p></div>
+          <div class="phil-stage"><span class="stage-tag">6–12月</span><p>继续按需喂养，辅食是"补充"而非"替代"；主张对哭声高度敏感、及时回应，反对刻意的"哭声免疫训练"（cry-it-out）。</p></div>
+          <div class="phil-stage"><span class="stage-tag">1–3岁</span><p>支持顺其自然的离乳节奏（child-led weaning），而非设定统一的断奶时间；孩子闹脾气时优先安抚情绪，再处理行为问题。</p></div>
+          <div class="phil-stage"><span class="stage-tag">3–6岁</span><p>延续高回应性的陪伴风格，管教上更接近正面管教（不惩罚、不娇纵），而不是权威式命令。</p></div>
+          <div class="phil-caution">提醒：Sears 提倡的"同睡"（co-sleeping）中，同床（bed-sharing）与 AAP 安全睡眠指南（婴儿应独自睡在自己的婴儿床上）存在直接冲突，同床会增加婴儿猝死综合征风险。如果想让宝宝睡在身边，更安全的做法是"床边床"（婴儿床贴靠在父母床边但保持独立睡眠面），而不是真正同床。</div>
+        </details>
+      </div>
+      <div class="phil-card">
+        <h3>蒙特梭利 Montessori</h3>
+        <div class="origin">意大利医生兼教育家 Maria Montessori 创立（20世纪初）</div>
+        <p>相信儿童在不同年龄有"敏感期"，主张提供有准备的环境和适合孩子尺寸的工具，让孩子在自由探索中自主学习，成人以观察者角色为主。</p>
+        <details>
+          <summary>查看各阶段实践要点</summary>
+          <div class="phil-stage"><span class="stage-tag">0–6月</span><p>用低矮的"地板床"代替带围栏的婴儿床，让宝宝一睁眼就能看到房间、自由活动身体；婴儿房布置简洁，避免过多悬挂玩具造成感官过载。</p></div>
+          <div class="phil-stage"><span class="stage-tag">6–12月</span><p>提供开放式的低矮活动架，让孩子自主选择物品；不使用学步车、学步带，相信孩子会按自己的节奏学会爬、站、走。</p></div>
+          <div class="phil-stage"><span class="stage-tag">1–3岁</span><p>使用孩子尺寸的桌椅、餐具、扫帚，鼓励参与倒水、擦桌子等"日常生活练习"；给物品固定的摆放位置，建立"东西各有其位"的秩序感。</p></div>
+          <div class="phil-stage"><span class="stage-tag">3–6岁</span><p>提供分级的感官教具和不被打断的"工作时间"，让孩子自主选择、专注完成一项任务；成人减少纠正和催促，更多观察和等待。</p></div>
+        </details>
+      </div>
+      <div class="phil-card">
+        <h3>RIE 教养法</h3>
+        <div class="origin">匈牙利裔美国教育家 Magda Gerber 创立（美国，1970年代）</div>
+        <p>把婴儿视为有能力、值得被尊重的独立个体，主张放慢照护节奏、充分用语言告知孩子接下来会发生什么，并给予大量不被打扰的自由玩耍时间。</p>
+        <details>
+          <summary>查看各阶段实践要点</summary>
+          <div class="phil-stage"><span class="stage-tag">0–6月</span><p>换尿布、抱起放下前，全程用语言告知宝宝接下来要做什么；每天安排一段"不被打扰的自由玩耍"时间，大人在旁边但不主动介入或指导。</p></div>
+          <div class="phil-stage"><span class="stage-tag">6–12月</span><p>不主动"教"翻身、坐、爬等动作，相信孩子会按自己的节奏发展；给孩子一个安全、开放的空间自主探索，而不是放进各种辅助器械。</p></div>
+          <div class="phil-stage"><span class="stage-tag">1–3岁</span><p>孩子冲突或情绪爆发时，先观察、用语言描述你看到的（"我看到你很生气"），再判断是否需要介入，而不是第一时间替孩子解决。</p></div>
+          <div class="phil-stage"><span class="stage-tag">3–6岁</span><p>继续减少不必要的指令和纠正，给孩子更多自主决定权，尊重孩子做事"慢"的节奏。</p></div>
+        </details>
+      </div>
+      <div class="phil-card">
+        <h3>北欧式育儿</h3>
+        <div class="origin">源自丹麦、瑞典等北欧国家的社会文化与公共政策实践</div>
+        <p>重视无论天气如何都要保证户外自由玩耍时间，强调培养独立性、减少早期学业压力，背后有完善的带薪育儿假等制度支持。</p>
+        <details>
+          <summary>查看各阶段实践要点</summary>
+          <div class="phil-stage"><span class="stage-tag">0–6月</span><p>常见做法是无论季节，都把婴儿车推到室外让宝宝在新鲜空气里小睡（需注意保暖和安全监护，不同气候和安全建议下需谨慎评估）。</p></div>
+          <div class="phil-stage"><span class="stage-tag">6–12月</span><p>鼓励让孩子光脚接触草地、沙土等自然材质，不过度担心"弄脏"。</p></div>
+          <div class="phil-stage"><span class="stage-tag">1–3岁</span><p>"森林幼儿园"（forest kindergarten）理念兴起——大量非结构化户外自由玩耍，而不是提前进行读写算训练。</p></div>
+          <div class="phil-stage"><span class="stage-tag">3–6岁</span><p>培养孩子独立完成日常任务（自己穿雨衣雨靴），把游戏当作主要的学习方式；完善的带薪育儿假制度让父母双方都能深度参与早期照护。</p></div>
+        </details>
+      </div>
+      <div class="phil-card">
+        <h3>法式育儿</h3>
+        <div class="origin">记者 Pamela Druckerman 在《法国妈妈育儿经》（2012）中总结的法国育儿文化观察</div>
+        <p>强调"框架内的自由"（cadre）：家长设定清晰而有限的规则，规则之内给孩子充分自主权；重视规律作息，鼓励孩子较早学会独立等待和自己玩耍。</p>
+        <details>
+          <summary>查看各阶段实践要点</summary>
+          <div class="phil-stage"><span class="stage-tag">0–6月</span><p>Druckerman 描述的"la pause"（暂停观察法）：宝宝夜里发出声音时先短暂等待几分钟观察，区分是真正饿醒还是短暂的睡眠周期性哼唧，而不是立刻抱起哺乳。</p></div>
+          <div class="phil-stage"><span class="stage-tag">6–12月</span><p>较早让孩子坐进高脚椅跟随家庭用餐时间，而不是单独在其他时间喂食，帮助建立规律的饮食节奏。</p></div>
+          <div class="phil-stage"><span class="stage-tag">1–3岁</span><p>每天留一段时间让孩子自己在游戏角玩耍，家长不随时陪玩介入；说"不"时清晰坚定，不过度解释或商量。</p></div>
+          <div class="phil-stage"><span class="stage-tag">3–6岁</span><p>重视餐桌礼仪和延迟满足练习（比如等待甜点环节）；鼓励较早进入托育机构（crèche）参与集体生活，培养社会化能力。</p></div>
+        </details>
+      </div>
+      <div class="phil-card">
+        <h3>日式育儿</h3>
+        <div class="origin">植根于日本重视集体和谐（"和"）与共情的社会文化传统</div>
+        <p>通过大量共情式回应（kyokan，"共感"）教孩子理解他人感受，早期就注重礼仪培养和集体归属感的建立。</p>
+        <details>
+          <summary>查看各阶段实践要点</summary>
+          <div class="phil-stage"><span class="stage-tag">0–6月</span><p>高频次的肌肤接触与背负式育儿（おんぶ），照护者常一边做家务一边把宝宝带在身边，用共情式语言回应宝宝的情绪表达。</p></div>
+          <div class="phil-stage"><span class="stage-tag">6–12月</span><p>即便在家中，也常带宝宝参与邻里、亲属之间的互动，作为早期社会化和情绪观察的机会。</p></div>
+          <div class="phil-stage"><span class="stage-tag">1–3岁</span><p>"しつけ"（家教/教养）概念开始引入：通过反复示范和温和纠正教导基本礼仪（鞠躬、说"谢谢"），而不是说教式讲道理。</p></div>
+          <div class="phil-stage"><span class="stage-tag">3–6岁</span><p>幼儿园阶段强调集体活动中的自我克制与合作（みんなで，"大家一起"），比如共同打扫卫生（お掃除），培养责任感和集体归属感。</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="phil-note">这些理念在具体育儿方法上研究支持程度不同：依恋理论有较扎实的发展心理学研究基础；蒙特梭利、RIE 等更多来自教育实践和长期观察；北欧式、法式、日式则更多是文化观察和政策实践的总结，而非单一的"临床指南"。可以把它们当作思路参考，而不是必须严格遵循的规则，也欢迎结合自己和孩子的实际情况调整。</div>
+  </div>
+</section>
+
+<section class="booklist-sec" id="booklist">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Recommended reading</div>
+      <h2>参考书目</h2>
+      <p>本手册"书籍视角"部分涉及的全部书籍，附作者与豆瓣链接（如有）。这些是不同作者的方法论或临床/研究经验总结，观点之间偶有分歧，建议结合自己孩子的气质和家庭情况选读、取舍。</p>
+    </div>
+
+    <div class="book-grid">
+      <div class="book-item">
+        <span><span class="bname">儿童品格的由来</span><span class="bauthor">〔美〕戴维·谢弗 David R. Shaffer · 发展心理学教材</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">婴幼儿及其照顾者</span><span class="bauthor">〔美〕珍妮特·冈萨雷斯-梅纳 · 尊重式教养（RIE 传统）代表作</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">婴儿的语言</span><span class="bauthor">婴幼儿语言发展研究科普读物</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">父母的觉醒</span><span class="bauthor">〔美〕沙法丽·萨巴瑞 Shefali Tsabary</span></span>
+        <a class="blink" href="https://book.douban.com/subject/25712703/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">美国儿科学会育儿百科</span><span class="bauthor">美国儿科学会（AAP）官方编著</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">丁香妈妈科学养育</span><span class="bauthor">丁香医生旗下科学育儿内容团队</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">实用程序育儿法</span><span class="bauthor">〔美〕特蕾西·霍格 Tracy Hogg · "宝宝耳语专家"</span></span>
+        <a class="blink" href="https://book.douban.com/subject/3420221/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">蒙台梭利教育精华：让孩子自信又独立</span><span class="bauthor">蒙特梭利教育方法普及读本</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">蒙台梭利家庭方案</span><span class="bauthor">尹亚楠 / 吴永和 · 国际蒙台梭利协会（AMI）认证教师</span></span>
+        <a class="blink" href="https://book.douban.com/subject/30319416/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">看见孩子</span><span class="bauthor">〔美〕贝姬·肯尼迪 Becky Kennedy · 临床心理学家</span></span>
+        <a class="blink" href="https://book.douban.com/subject/36427596/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">园丁与木匠</span><span class="bauthor">〔美〕艾莉森·高普尼克 Alison Gopnik · 发展心理学家</span></span>
+        <a class="blink" href="https://book.douban.com/subject/34481379/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">PET父母效能训练</span><span class="bauthor">〔美〕托马斯·戈登 Thomas Gordon · 心理学家</span></span>
+        <a class="blink" href="https://book.douban.com/subject/3759379/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">游戏力：随时随地激活孩子天性中的合作与勇气</span><span class="bauthor">〔美〕劳伦斯·科恩 Lawrence J. Cohen</span></span>
+        <a class="blink" href="https://book.douban.com/subject/6084402/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">无条件养育</span><span class="bauthor">〔美〕艾尔菲·科恩 Alfie Kohn · 教育学者</span></span>
+        <a class="blink" href="https://book.douban.com/subject/10773248/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">真希望我父母读过这本书</span><span class="bauthor">〔英〕菲利帕·佩里 Philippa Perry · 资深心理治疗师</span></span>
+        <a class="blink" href="https://book.douban.com/subject/35173329/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">超实用儿童心理学</span><span class="bauthor">儿童心理学实用科普读本</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">正面管教</span><span class="bauthor">〔美〕简·尼尔森 Jane Nelsen · 正面管教协会创始人</span></span>
+        <a class="blink" href="https://book.douban.com/subject/26968034/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">如何说孩子才会听，怎么听孩子才肯说</span><span class="bauthor">〔美〕阿黛尔·法伯 & 伊莱恩·玛兹丽施</span></span>
+        <a class="blink" href="https://book.douban.com/subject/10876406/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">孩子：挑战</span><span class="bauthor">〔美〕鲁道夫·德雷克斯 · 正面管教理念源头之一</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">全脑教养法 / 去情绪化管教</span><span class="bauthor">〔美〕丹尼尔·西格尔 & 蒂娜·佩恩·布莱森 · 儿童精神科医生</span></span>
+        <a class="blink" href="https://book.douban.com/subject/26949239/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">安全感圈 Circle of Security</span><span class="bauthor">Hoffman / Cooper / Powell · 临床依恋干预项目配套读物</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">你的两岁孩子 / 三岁孩子 / 四岁孩子…（系列）</span><span class="bauthor">美国格塞尔人类发展研究所</span></span>
+        <span class="nolink">豆瓣可查</span>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">养育的选择</span><span class="bauthor">陈忻 · 发展心理学博士</span></span>
+        <a class="blink" href="https://book.douban.com/subject/26797268/" target="_blank">豆瓣</a>
+      </div>
+      <div class="book-item">
+        <span><span class="bname">捕捉儿童敏感期</span><span class="bauthor">孙瑞雪 · 国内蒙特梭利教育推广代表人物</span></span>
+        <a class="blink" href="https://book.douban.com/subject/24706978/" target="_blank">豆瓣</a>
+      </div>
+    </div>
+    <div class="phil-note" style="margin-top:18px;">新增的这几本里，《正面管教》《如何说孩子才会听》《全脑教养法》《PET》等沟通/管教类书籍之间理念相近但侧重不同，实践中难免会遇到冲突建议（比如是否使用"暂停"）——不必强求都用，选一两套自己用得顺手的坚持下去，通常比同时套用五六种方法更有效。孙瑞雪的"敏感期"体系更多来自案例观察和蒙氏教育实践，学术研究支撑相对有限，可作为理解孩子行为的视角之一，不必视为严格的时间表。</div>
+  </div>
+</section>
+
+<section class="footer-src" id="sources">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">References</div>
+      <h2>主要机构与研究来源</h2>
+    </div>
+    <div class="src-grid">
+      <div><a href="https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding" target="_blank">世界卫生组织（WHO）婴幼儿喂养情况说明</a></div>
+      <div>联合国儿童基金会（UNICEF）母乳喂养建议</div>
+      <div><a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank">美国疾控中心（CDC）"Learn the Signs. Act Early." 发育里程碑清单</a></div>
+      <div><a href="https://www.aap.org/en/patient-care/safe-sleep/" target="_blank">美国儿科学会（AAP）安全睡眠指南</a></div>
+      <div><a href="https://www.healthychildren.org/English/news/Pages/Early-Introduction-of-Peanut-based-Foods-to-Prevent-Allergies.aspx" target="_blank">AAP 早期过敏原引入建议（HealthyChildren.org）</a></div>
+      <div>Bowlby, J.（1969）《依恋与丧失》</div>
+      <div>Ainsworth, M.（1978）陌生情境实验</div>
+      <div>Montessori, M. 蒙特梭利教育原著与实践</div>
+      <div>Gerber, M. — RIE 教养法资料</div>
+      <div>Druckerman, P.（2012）《法国妈妈育儿经》</div>
+      <div>WHO 婴幼儿身体活动、久坐行为与睡眠指南</div>
+      <div>爱丁堡产后抑郁量表（EPDS）及产后抑郁相关研究文献</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll('#trail button');
+  const panels = document.querySelectorAll('.stage-panel');
+  const filterButtons = document.querySelectorAll('#filterbar button');
+  let currentFilter = 'all';
+
+  function applyFilter(){
+    document.querySelectorAll('.stage-panel .card').forEach(card=>{
+      if(currentFilter === 'all' || card.classList.contains(currentFilter)){
+        card.classList.remove('hidden-by-filter');
+      } else {
+        card.classList.add('hidden-by-filter');
+      }
+    });
+  }
+
+  buttons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const idx = btn.getAttribute('data-stage');
+      buttons.forEach(b=>b.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector('.stage-panel[data-panel="'+idx+'"]').classList.add('active');
+      applyFilter();
+      document.getElementById('stages').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      currentFilter = btn.getAttribute('data-filter');
+      filterButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    });
+  });
+</script>
+
+</body>
+</html>
